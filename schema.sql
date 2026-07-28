@@ -6,7 +6,7 @@ USE ecommerce_analytics;
 
 create table customers(
       customer_id VARCHAR(50) primary key ,
-      customer_unique_id VARCHAR(50) unique not null,
+      customer_unique_id VARCHAR(50) not null,
       customer_zip_code_prefix int not null,
       customer_city VARCHAR(50) not null,
       customer_state VARCHAR(2) not NULL
@@ -28,10 +28,10 @@ create table products(
       product_name_lenght int ,
       product_description_length int ,
       product_photos_qty int ,
-      product_weight_g int not null ,
-      product_length_cm int not null ,
-      product_height_cm int not null ,
-      product_width_cm int not null 
+      product_weight_g int ,
+      product_length_cm int ,
+      product_height_cm int ,
+      product_width_cm int 
       );
 create table sellers(
       seller_id varchar(50) PRIMARY KEY,
@@ -80,8 +80,8 @@ create table geolocation(
       geolocation_state varchar(2) not null 
       );
 create table category_name_translation(
-      product_category_name varchar(50) PRIMARY key  ,
-      product_category_name_english varchar(50) UNIQUE not null
+      product_category_name varchar(50)  ,
+      product_category_name_english varchar(50) not null
       );
 
 
