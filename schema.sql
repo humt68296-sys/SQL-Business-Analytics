@@ -63,13 +63,14 @@ create table order_payments(
       FOREIGN KEY (order_id) REFERENCES orders(order_id)
       );
 create table order_reviews(
-      review_id varchar(50) PRIMARY key ,
+      review_id varchar(50) not null ,
       order_id varchar(50) not null,
       review_score tinyint not null CHECK (review_score BETWEEN 1 AND 5) ,
       review_comment_title TEXT ,
       review_comment_message TEXT,
       review_creation_date datetime,
       review_answer_timestamp datetime ,
+      PRIMARY KEY (review_id, order_id),
       FOREIGN KEY (order_id) REFERENCES orders(order_id)
       );
 create table geolocation(
@@ -83,6 +84,3 @@ create table category_name_translation(
       product_category_name varchar(50)  ,
       product_category_name_english varchar(50) not null
       );
-
-
-
